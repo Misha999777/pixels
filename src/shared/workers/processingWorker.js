@@ -5,7 +5,11 @@ import { getResult } from './opencvPipeline.js'
 const opencvLoaded = loadOpenCv()
 
 async function loadOpenCv() {
-  if (!cvModule.calledRun) {
+  if (cvModule instanceof Promise) {
+    self.cv = await cvModule
+    return
+  }
+  if (!cvModule.Mat) {
     await new Promise((resolve) => {
       cvModule.onRuntimeInitialized = resolve
     })
